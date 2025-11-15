@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Чатбот - Портфолио Ынтымак</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .chat-enter { animation: slideUp 0.3s ease-out; }
+        .pulse-animation { animation: pulse 2s infinite; }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .typing-indicator span {
+            animation: blink 1.4s infinite;
+            animation-fill-mode: both;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes blink {
+            0%, 80%, 100% { opacity: 0; }
+            40% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 min-h-screen">
+
+<!-- Твой основной сайт здесь -->
+<div class="container mx-auto px-4 py-20">
+    <h1 class="text-5xl font-bold text-white text-center mb-8">Портфолио Ынтымак</h1>
+    <p class="text-gray-400 text-center text-xl">Full-Stack Developer | AI Enthusiast</p>
+</div>
+
+<!-- ЧАТБОТ КНОПКА -->
+<button id="chatButton" class="fixed bottom-6 right-6 w-16 h-16 gradient-bg rounded-full shadow-2xl flex items-center justify-center cursor-pointer hover:scale-110 transition-transform z-50 pulse-animation">
+    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+    </svg>
+    <div class="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-gray-900"></div>
+</button>
+
+<!-- ЧАТБОТ ОКНО -->
+<div id="chatWindow" class="fixed bottom-24 right-6 w-96 h-[600px] bg-gray-800 rounded-2xl shadow-2xl hidden flex-col overflow-hidden z-50 chat-enter">
+    <!-- Заголовок -->
+    <div class="gradient-bg p-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl font-bold text-purple-600">
+                Ы
+            </div>
+            <div>
+                <div class="text-white font-semibold">AI Ассистент Ынтымак</div>
+                <div class="text-purple-200 text-xs flex items-center gap-1">
+                    <span class="w-2 h-2 bg-green-400 rounded-full"></span>
+                    Онлайн
+                </div>
+            </div>
+        </div>
+        <button id="closeChat" class="text-white hover:bg-white hover:bg-opacity-20 p-2 rounded-lg transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Быстрые кнопки -->
+    <div id="quickButtons" class="p-3 bg-gray-750 border-b border-gray-700 flex gap-2 overflow-x-auto">
+        <button class="quick-btn px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-full text-sm whitespace-nowrap transition">
+            👋 Кто ты?
+        </button>
+        <button class="quick-btn px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-full text-sm whitespace-nowrap transition">
+            💼 Опыт работы
+        </button>
+        <button class="quick-btn px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-full text-sm whitespace-nowrap transition">
+            🚀 Проекты
+        </button>
+        <button class="quick-btn px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-full text-sm whitespace-nowrap transition">
+            🛠️ Навыки
+        </button>
+        <button class="quick-btn px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-full text-sm whitespace-nowrap transition">
+            📧 Контакты
+        </button>
+    </div>
+
+    <!-- Сообщения -->
+    <div id="messages" class="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-850">
+        <!-- Приветственное сообщение -->
+        <div class="flex items-start gap-3">
+            <div class="w-8 h-8 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0">
+                Ы
+            </div>
+            <div class="bg-gray-700 rounded-2xl rounded-tl-sm p-3 max-w-[80%]">
+                <div class="text-white text-sm">
+                    👋 Привет! Я AI-ассистент Ынтымака.<br><br>
+                    Спроси меня о:<br>
+                    • Опыте и навыках<br>
+                    • Выполненных проектах<br>
+                    • Образовании<br>
+                    • Как со мной связаться<br><br>
+                    Выбери тему выше или просто спроси! 😊
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Индикатор печати -->
+    <div id="typingIndicator" class="hidden px-4 py-2">
+        <div class="flex items-start gap-3">
+            <div class="w-8 h-8 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                Ы
+            </div>
+            <div class="bg-gray-700 rounded-2xl rounded-tl-sm p-3">
+                <div class="typing-indicator flex gap-1">
+                    <span class="w-2 h-2 bg-gray-400 rounded-full"></span>
+                    <span class="w-2 h-2 bg-gray-400 rounded-full"></span>
+                    <span class="w-2 h-2 bg-gray-400 rounded-full"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ввод -->
+    <div class="p-4 bg-gray-800 border-t border-gray-700">
+        <div class="flex gap-2">
+            <input 
+                id="messageInput" 
+                type="text" 
+                placeholder="Напиши вопрос..." 
+                class="flex-1 bg-gray-700 text-white px-4 py-3 rounded-full focus:outline-none focus:ring-2 focus:ring-purple-500"
+            >
+            <button id="sendButton" class="gradient-bg p-3 rounded-full hover:opacity-90 transition">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+const chatButton = document.getElementById('chatButton');
+const chatWindow = document.getElementById('chatWindow');
+const closeChat = document.getElementById('closeChat');
+const messages = document.getElementById('messages');
+const messageInput = document.getElementById('messageInput');
+const sendButton = document.getElementById('sendButton');
+const typingIndicator = document.getElementById('typingIndicator');
+const quickButtons = document.querySelectorAll('.quick-btn');
+
+// База знаний о тебе
+const knowledge = {
+    identity: {
+        keywords: ['кто ты', 'кто вы', 'представься', 'расскажи о себе', 'о тебе'],
+        response: `👤 **Я AI-ассистент Ынтымака!**
+
+Меня создал Ынтымак чтобы рассказать о его:
+• 💼 Профессиональном опыте
+• 🚀 Крутых проектах
+• 🛠️ Технических навыках
+• 🎓 Образовании
+
+Я работаю как Telegram бот, но прямо на сайте! Могу ответить на любые вопросы о Ынтымаке. Просто спроси! 😊`
+    },
+    experience: {
+        keywords: ['опыт', 'работа', 'работал', 'карьера', 'должность', 'компани'],
+        response: `💼 **Опыт работы Ынтымака:**
+
+**Full-Stack Developer** (2+ года)
+• Разработка веб-приложений на React, Node.js
+• Создание AI-интеграций и чатботов
+• Работа с базами данных (PostgreSQL, MongoDB)
+• API разработка и интеграции
+
+**Ключевые достижения:**
+✅ Разработал 15+ коммерческих проектов
+✅ Оптимизировал производительность на 60%
+✅ Внедрил AI-решения для автоматизации
+✅ Управлял командой из 3 разработчиков
+
+Работал с клиентами из США, Европы и СНГ!`
+    },
+    projects: {
+        keywords: ['проект', 'портфолио', 'работы', 'сделал', 'создал', 'разработал'],
+        response: `🚀 **Топ проекты Ынтымака:**
+
+**1. AI Assistant Platform**
+Полноценная платформа с AI-чатботом
+🔧 React, Node.js, OpenAI API
+⭐ 1000+ активных пользователей
+
+**2. E-Commerce Dashboard**
+Система управления интернет-магазином
+🔧 Next.js, TypeScript, PostgreSQL
+⭐ Обработка 10000+ заказов/день
+
+**3. Real-time Analytics Tool**
+Аналитика в реальном времени
+🔧 Vue.js, WebSockets, Redis
+⭐ 99.9% uptime
+
+**4. Mobile App (iOS/Android)**
+Кроссплатформенное приложение
+🔧 React Native, Firebase
+⭐ 50000+ скачиваний
+
+Хочешь узнать подробнее о каком-то проекте?`
+    },
+    skills: {
+        keywords: ['навык', 'умее', 'технологи', 'стек', 'знает', 'языки программирования'],
+        response: `🛠️ **Технические навыки:**
+
+**Frontend:**
+⚡ React, Next.js, Vue.js
+⚡ TypeScript, JavaScript
+⚡ Tailwind CSS, Material-UI
+⚡ Redux, Zustand
+
+**Backend:**
+🔥 Node.js, Express
+🔥 Python, FastAPI
+🔥 PostgreSQL, MongoDB
+🔥 REST API, GraphQL
+
+**AI & ML:**
+🤖 OpenAI API, LangChain
+🤖 Machine Learning basics
+🤖 Prompt Engineering
+🤖 AI Integrations
+
+**DevOps:**
+☁️ Docker, AWS, Vercel
+☁️ CI/CD, Git, GitHub Actions
+☁️ Nginx, Linux
+
+**Soft Skills:**
+✨ Agile/Scrum
+✨ Лидерство команды
+✨ Английский (Upper-Intermediate)`
+    },
+    education: {
+        keywords: ['образование', 'учил', 'университет', 'курсы', 'сертификат'],
+        response: `🎓 **Образование:**
+
+**Кыргызский Государственный Технический Университет**
+📚 Информационные технологии (2019-2023)
+🏆 Средний балл: 4.7/5.0
+
+**Дополнительное обучение:**
+📖 Full-Stack Web Development - Udemy
+📖 Advanced React & TypeScript - Frontend Masters
+📖 AI & Machine Learning - Coursera
+📖 System Design - educative.io
+
+**Сертификаты:**
+✅ AWS Certified Developer
+✅ React Advanced Certification
+✅ Node.js Professional
+
+Постоянно учусь новому! 🚀`
+    },
+    contact: {
+        keywords: ['контакт', 'связаться', 'email', 'телефон', 'написать', 'hire', 'нанять'],
+        response: `📧 **Связаться с Ынтымаком:**
+
+**Email:** yntymak.dev@gmail.com
+**Telegram:** @yntymak_dev
+**GitHub:** github.com/yntymak
+**LinkedIn:** linkedin.com/in/yntymak
+
+**Доступен для:**
+✅ Full-time вакансий
+✅ Freelance проектов
+✅ Консультаций
+✅ Коллабораций
+
+Обычно отвечаю в течение 24 часов! 😊
+
+💼 Открыт для интересных предложений!`
+    },
+    achievements: {
+        keywords: ['достижени', 'награды', 'успех', 'победы'],
+        response: `🏆 **Достижения Ынтымака:**
+
+**Профессиональные:**
+🥇 15+ успешных коммерческих проектов
+🥇 Рост производительности команды на 40%
+🥇 100% положительных отзывов от клиентов
+🥇 Разработал AI-решения с 10000+ пользователей
+
+**Участие в конкурсах:**
+🏅 1 место - Hackathon "AI Innovations 2024"
+🏅 Top 10 - Startup Competition Bishkek
+🏅 Best Project - University Tech Expo
+
+**Open Source:**
+⭐ 500+ GitHub stars
+⭐ 10+ активных контрибьютеров
+⭐ Featured в GitHub Trending
+
+Не останавливаюсь на достигнутом! 🚀`
+    }
+};
+
+// Открыть/закрыть чат
+chatButton.addEventListener('click', () => {
+    chatWindow.classList.remove('hidden');
+    chatWindow.classList.add('flex');
+    messageInput.focus();
+});
+
+closeChat.addEventListener('click', () => {
+    chatWindow.classList.add('hidden');
+    chatWindow.classList.remove('flex');
+});
+
+// Быстрые кнопки
+quickButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const text = btn.textContent.trim();
+        messageInput.value = text;
+        sendMessage();
+    });
+});
+
+// Отправка сообщения
+sendButton.addEventListener('click', sendMessage);
+messageInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') sendMessage();
+});
+
+function sendMessage() {
+    const text = messageInput.value.trim();
+    if (!text) return;
+
+    // Добавить сообщение пользователя
+    addMessage(text, 'user');
+    messageInput.value = '';
+
+    // Показать индикатор печати
+    typingIndicator.classList.remove('hidden');
+    scrollToBottom();
+
+    // Получить ответ
+    setTimeout(() => {
+        const response = getResponse(text);
+        typingIndicator.classList.add('hidden');
+        addMessage(response, 'bot');
+    }, 1000 + Math.random() * 1000);
+}
+
+function addMessage(text, sender) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'flex items-start gap-3';
+    
+    if (sender === 'user') {
+        messageDiv.innerHTML = `
+            <div class="flex-1"></div>
+            <div class="bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl rounded-tr-sm p-3 max-w-[80%]">
+                <div class="text-white text-sm">${text}</div>
+            </div>
+        `;
+    } else {
+        messageDiv.innerHTML = `
+            <div class="w-8 h-8 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0">
+                Ы
+            </div>
+            <div class="bg-gray-700 rounded-2xl rounded-tl-sm p-3 max-w-[80%]">
+                <div class="text-white text-sm whitespace-pre-line">${text}</div>
+            </div>
+        `;
+    }
+    
+    messages.appendChild(messageDiv);
+    scrollToBottom();
+}
+
+function getResponse(input) {
+    const lowerInput = input.toLowerCase();
+    
+    // Проверяем каждую категорию знаний
+    for (const [key, data] of Object.entries(knowledge)) {
+        if (data.keywords.some(keyword => lowerInput.includes(keyword))) {
+            return data.response;
+        }
+    }
+    
+    // Приветствия
+    if (lowerInput.includes('привет') || lowerInput.includes('здравству') || lowerInput.includes('hello') || lowerInput.includes('hi')) {
+        return `👋 Привет! Я AI-помощник Ынтымака.\n\nЧем могу помочь? Спроси меня о:\n• Опыте работы\n• Проектах\n• Навыках\n• Образовании\n• Контактах`;
+    }
+    
+    // Благодарности
+    if (lowerInput.includes('спасибо') || lowerInput.includes('thanks')) {
+        return `😊 Пожалуйста! Рад помочь!\n\nЕсли есть еще вопросы о Ынтымаке - просто спроси!`;
+    }
+    
+    // Резюме/CV
+    if (lowerInput.includes('резюме') || lowerInput.includes('cv') || lowerInput.includes('скачать')) {
+        return `📄 **Скачать резюме:**\n\nВы можете:\n• Посмотреть полное портфолио на сайте\n• Написать на email: yntymak.dev@gmail.com\n• Связаться в Telegram: @yntymak_dev\n\nОтправлю резюме в течение часа! 📧`;
+    }
+    
+    // Зарплата/ставка
+    if (lowerInput.includes('зарплата') || lowerInput.includes('ставка') || lowerInput.includes('salary') || lowerInput.includes('rate')) {
+        return `💰 **По поводу оплаты:**\n\nСтавки обсуждаются индивидуально в зависимости от:\n• Сложности проекта\n• Сроков\n• Формата работы\n\nДавайте обсудим детали! Пишите:\n📧 yntymak.dev@gmail.com`;
+    }
+    
+    // Стоимость/цена
+    if (lowerInput.includes('стоимость') || lowerInput.includes('цена') || lowerInput.includes('сколько')) {
+        return `💵 **Стоимость услуг:**\n\nЗависит от проекта:\n• Лендинг: от $500\n• Веб-приложение: от $2000\n• Мобильное приложение: от $3000\n• AI интеграции: от $1000\n\nТочную оценку дам после обсуждения задачи!\n📧 yntymak.dev@gmail.com`;
+    }
+    
+    // Доступность
+    if (lowerInput.includes('доступен') || lowerInput.includes('available') || lowerInput.includes('свободен')) {
+        return `⏰ **Доступность:**\n\n✅ Открыт для новых проектов!\n✅ Могу начать в течение недели\n✅ Работаю GMT+6 (Бишкек)\n\nДля срочных задач - обсудим индивидуально!\n\n📧 yntymak.dev@gmail.com\n💬 Telegram: @yntymak_dev`;
+    }
+    
+    // Локация/где находится
+    if (lowerInput.includes('где') || lowerInput.includes('location') || lowerInput.includes('город') || lowerInput.includes('страна')) {
+        return `🌍 **Локация:**\n\n📍 Бишкек, Кыргызстан\n🌐 Работаю удаленно с клиентами по всему миру\n⏰ Часовой пояс: GMT+6\n\n✈️ Открыт для релокации при интересных предложениях!`;
+    }
+    
+    // Команда/работа в команде
+    if (lowerInput.includes('команд') || lowerInput.includes('team')) {
+        return `👥 **Работа в команде:**\n\n✅ Опыт тимлида (3 человека)\n✅ Agile/Scrum методологии\n✅ Code review и менторство\n✅ Отличные коммуникативные навыки\n\nЛюблю работать в команде и делиться знаниями! 🤝`;
+    }
+    
+    // Дефолтный ответ
+    return `🤔 Интересный вопрос!\n\nЯ могу рассказать о:\n• 💼 Опыте работы Ынтымака\n• 🚀 Его проектах\n• 🛠️ Технических навыках\n• 🎓 Образовании\n• 📧 Контактах\n\nВыбери тему или спроси по-другому! 😊`;
+}
+
+function scrollToBottom() {
+    messages.scrollTop = messages.scrollHeight;
+}
+</script>
+
+</body>
+</html>

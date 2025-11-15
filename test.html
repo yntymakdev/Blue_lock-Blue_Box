@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevCraft - Full Stack Developer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 10s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .dark-glass {
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.5),
+                         0 0 20px rgba(59, 130, 246, 0.3),
+                         0 0 30px rgba(59, 130, 246, 0.2);
+        }
+        
+        .hover-scale {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .typing-effect {
+            border-right: 3px solid #3b82f6;
+            animation: typing 1s steps(40, end) infinite;
+        }
+        
+        @keyframes typing {
+            from { border-color: transparent; }
+            to { border-color: #3b82f6; }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .chat-bubble {
+            animation: bounce 1s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .code-block {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 1rem;
+            color: #10b981;
+            font-family: 'Courier New', monospace;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .code-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.2), transparent);
+            animation: codeSweep 3s infinite;
+        }
+        
+        @keyframes codeSweep {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .premium-badge {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            animation: shine 2s infinite;
+        }
+        
+        @keyframes shine {
+            0% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+            100% { filter: brightness(1); }
+        }
+        
+        .tech-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .tech-card:hover::before {
+            left: 100%;
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .notification-dot {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+            }
+        }
+    </style>
+</head>
+<body class="gradient-bg">
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 glass-effect shadow-lg">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-green-500 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-code text-white"></i>
+                    </div>
+                    <span class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-green-600 bg-clip-text text-transparent">DevCraft</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium transition">Главная</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium transition">О себе</a>
+                    <a href="#skills" class="text-gray-700 hover:text-blue-600 font-medium transition">Навыки</a>
+                    <a href="#projects" class="text-gray-700 hover:text-blue-600 font-medium transition">Проекты</a>
+                    <a href="#premium" class="relative text-gray-700 hover:text-blue-600 font-medium transition">
+                        Premium
+                        <span class="notification-dot"></span>
+                    </a>
+                    <button class="px-6 py-2 bg-gradient-to-r from-blue-500 to-green-500 text-white rounded-full hover-scale font-medium">
+                        Начать чат
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-2xl text-gray-700">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed top-0 left-0 w-64 h-full dark-glass md:hidden">
+            <div class="p-6">
+                <button id="closeMobileMenu" class="text-white text-2xl mb-8">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="space-y-4">
+                    <a href="#home" class="block text-white hover:text-blue-400 font-medium transition">Главная</a>
+                    <a href="#about" class="block text-white hover:text-blue-400 font-medium transition">О себе</a>
+                    <a href="#skills" class="block text-white hover:text-blue-400 font-medium transition">Навыки</a>
+                    <a href="#projects" class="block text-white hover:text-blue-400 font-medium transition">Проекты</a>
+                    <a href="#premium" class="block text-white hover:text-blue-400 font-medium transition">Premium</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-4">
+        <div class="container mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="slide-in">
+                    <div class="inline-block px-4 py-2 bg-white/20 backdrop-blur rounded-full mb-6">
+                        <span class="text-white font-medium">🚀 Full Stack Developer</span>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-bold text-white mb-6">
+                        Создаю <span class="neon-text">удивительные</span> веб-приложения
+                    </h1>
+                    <p class="text-xl text-white/90 mb-8">
+                        Превращаю идеи в реальность с помощью современных технологий и креативного подхода
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="px-8 py-4 bg-white text-blue-600 rounded-full hover-scale font-semibold text-lg shadow-lg">
+                            <i class="fas fa-rocket mr-2"></i> Начать проект
+                        </button>
+                        <button class="px-8 py-4 bg-white/20 backdrop-blur text-white rounded-full hover-scale font-semibold text-lg border-2 border-white/30">
+                            <i class="fas fa-play-circle mr-2"></i> Смотреть демо
+                        </button>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-6 mt-12">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-white">50+</div>
+                            <div class="text-white/70">Проектов</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-white">30+</div>
+                            <div class="text-white/70">Клиентов</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-white">5⭐</div>
+                            <div class="text-white/70">Рейтинг</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="floating">
+                        <div class="code-block">
+                            <div class="text-gray-400 mb-2">// Мой стек технологий</div>
+                            <div>const <span class="text-blue-400">skills</span> = {</div>
+                            <div class="ml-4">frontend: [<span class="text-yellow-400">'React'</span>, <span class="text-yellow-400">'Vue'</span>, <span class="text-yellow-400">'TypeScript'</span>],</div>
+                            <div class="ml-4">backend: [<span class="text-yellow-400">'Node.js'</span>, <span class="text-yellow-400">'Python'</span>, <span class="text-yellow-400">'PostgreSQL'</span>],</div>
+                            <div class="ml-4">tools: [<span class="text-yellow-400">'Docker'</span>, <span class="text-yellow-400">'AWS'</span>, <span class="text-yellow-400">'CI/CD'</span>]</div>
+                            <div>};</div>
+                            <div class="mt-4 text-gray-400">// Готов к новым вызовам!</div>
+                            <div>console.log(<span class="text-yellow-400">'Let\'s build something amazing!'</span>);</div>
+                            <span class="typing-effect"></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Decorative Elements -->
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-500/20 rounded-full blur-xl"></div>
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-green-500/20 rounded-full blur-xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4">
+        <div class="container mx-auto">
+            <div class="glass-effect rounded-3xl p-12">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-green-600 bg-clip-text text-transparent">
+                        О себе
+                    </h2>
+                    <p class="text-gray-600">Разрабатываю современные решения для бизнеса</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">Привет! Я Full Stack разработчик 👋</h3>
+                        <p class="text-gray-600 mb-6">
+                            Создаю высококачественные веб-приложения с использованием современных технологий. 
+                            Специализируюсь на разработке масштабируемых решений и оптимизации производительности.
+                        </p>
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-graduation-cap text-blue-600"></i>
+                                </div>
+                                <span class="text-gray-700">5+ лет опыта в разработке</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-trophy text-green-600"></i>
+                                </div>
+                                <span class="text-gray-700">Победитель хакатонов</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-users text-purple-600"></i>
+                                </div>
+                                <span class="text-gray-700">Работал с международными командами</span>
+                            </div>
+                        </div>
+                        <button class="px-6 py-3 bg-gradient-to-r from-blue-500 to-green-500 text-white rounded-lg hover-scale font-medium">
+                            Скачать резюме <i class="fas fa-download ml-2"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="tech-card bg-white rounded-xl p-6 shadow-lg">
+                            <i class="fab fa-react text-4xl text-blue-500 mb-3"></i>
+                            <h4 class="font-semibold mb-2">Frontend</h4>
+                            <p class="text-sm text-gray-600">React, Vue, Angular</p>
+                        </div>
+                        <div class="tech-card bg-white rounded-xl p-6 shadow-lg">
+                            <i class="fab fa-node text-4xl text-green-500 mb-3"></i>
+                            <h4 class="font-semibold mb-2">Backend</h4>
+                            <p class="text-sm text-gray-600">Node.js, Python, Java</p>
+                        </div>
+                        <div class="tech-card bg-white rounded-xl p-6 shadow-lg">
+                            <i class="fas fa-database text-4xl text-purple-500 mb-3"></i>
+                            <h4 class="font-semibold mb-2">Database</h4>
+                            <p class="text-sm text-gray-600">MongoDB, PostgreSQL</p>
+                        </div>
+                        <div class="tech-card bg-white rounded-xl p-6 shadow-lg">
+                            <i class="fas fa-cloud text-4xl text-indigo-500 mb-3"></i>
+                            <h4 class="font-semibold mb-2">DevOps</h4>
+                            <p class="text-sm text-gray-600">Docker, AWS, CI/CD</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4">
+        <div class="container mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4 text-white">Мои навыки</h2>
+                <p class="text-white/80">Технологии, которыми я владею</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Frontend Skills -->
+                <div class="glass-effect rounded-2xl p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-laptop-code text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Frontend</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700">React/Next.js</span>
+                                <span class="text-blue-600 font-medium">95%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700">TypeScript</span>
+                                <span class="text-blue-600 font-medium">90%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700">Tailwind CSS</span>
+                                <span class="text-blue-600 font-medium">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Backend Skills -->
+                <div class="glass-effect rounded-2xl p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-server text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Backend</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700">Node.js/Express</span>
+                                <span class="text-green-600 font-medium">92%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-green-500 to-green-600 h-2 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700">Python/Django</span>
+                                <span class="text-green-600 font-medium">88%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-green-500 to-green-600 h-2 rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700">PostgreSQL</span>
+                                <span class="text-green-600 font-medium">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-green-500 to-green-600 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tools & DevOps -->
+                <div class="glass-effect rounded-2xl p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-tools text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">DevOps & Tools</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700">Docker/Kubernetes</span>
+                                <span class="text-purple-600 font-medium">87%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-purple-500 to-purple-600 h-2 rounded-full" style="width: 87%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700">AWS/GCP</span>
+                                <span class="text-purple-600 font-medium">83%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-purple-500 to-purple-600 h-2 rounded-full" style="width: 83%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-700">Git/CI-CD</span>
+                                <span class="text-purple-600 font-medium">90%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-purple-500 to-purple-600 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4">
+        <div class="container mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4 text-white">Мои проекты</h2>
+                <p class="text-white/80">Последние работы, которыми я горжусь</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-effect rounded-2xl overflow-hidden hover-scale">
+                    <div class="h-48 bg-gradient-to-r from-blue-400 to-blue-600 flex items-center justify-center">
+                        <i class="fas fa-shopping-cart text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">E-Commerce Platform</h3>
+                        <p class="text-gray-600 mb-4">Полнофункциональная платформа для онлайн-торговли с админ-панелью</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm">React Native</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm">TypeScript</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm">Firebase</span>React</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm">Node.js</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm">MongoDB</span>
+                        </div>
+                        <button class="text-blue-600 font-medium hover:underline">
+                            Подробнее →
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="glass-effect rounded-2xl overflow-hidden hover-scale">
+                    <div class="h-48 bg-gradient-to-r from-green-400 to-green-600 flex items-center justify-center">
+                        <i class="fas fa-chart-line text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Analytics Dashboard</h3>
+                        <p class="text-gray-600 mb-4">Система аналитики с real-time визуализацией данных</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm">Vue.js</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm">Python</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm">PostgreSQL</span>
+                        </div>
+                        <button class="text-blue-600 font-medium hover:underline">
+                            Подробнее →
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="glass-effect rounded-2xl overflow-hidden hover-scale">
+                    <div class="h-48 bg-gradient-to-r from-purple-400 to-purple-600 flex items-center justify-center">
+                        <i class="fas fa-mobile-alt text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Mobile Banking App</h3>
+                        <p class="text-gray-600 mb-4">Мобильное приложение для управления финансами</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm">
